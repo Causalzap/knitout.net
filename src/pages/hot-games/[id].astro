@@ -10,7 +10,7 @@ import StickholeContent from '../../components/games/StickholeContent.astro';
 
 export async function getStaticPaths() {
   // 仅导出 type 为 iframe 且有 id 的数据
-  const validGames = gamesData.filter((g) => g.type === 'iframe' && g.id);
+  const validGames = gamesData.filter((g) => g.type === 'iframe' && g.id && g.id !== 'knitout-wordle');
   
   return validGames.map((game) => ({
     params: { id: String(game.id) }, // 强制转为字符串防止 404
@@ -42,7 +42,7 @@ const SpecificGameContent = GameComponents[game.id] || null;
 
 // 相关游戏逻辑
 const relatedGames = gamesData
-  .filter((g) => g.type === 'iframe' && g.id !== game.id)
+  .filter((g) => g.type === 'iframe' && g.id && g.id !== 'knitout-wordle' !== game.id)
   .slice(0, 6);
 
 // SEO 

@@ -210,7 +210,7 @@ const fullSchema = {
 
             <div class="navigation-controls">
               {prevLevel ? (
-                <a href={`/level/${prevLevel}`} class="nav-button prev-button">
+                <a href={`/cookingdom/level/${prevLevel}`} class="nav-button prev-button">
                   <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M15 18l-6-6 6-6"/>
                   </svg>
@@ -225,7 +225,7 @@ const fullSchema = {
                 </button>
               )}
 
-              <a href="/levels" class="nav-button levels-button">
+              <a href="/cookingdom/levels" class="nav-button levels-button">
                 <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
                 </svg>
@@ -233,7 +233,7 @@ const fullSchema = {
               </a>
 
               {nextLevel ? (
-                <a href={`/level/${nextLevel}`} class="nav-button next-button">
+                <a href={`/cookingdom/level/${nextLevel}`} class="nav-button next-button">
                   <span>Next Level</span>
                   <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M9 18l6-6-6-6"/>
@@ -315,7 +315,7 @@ const fullSchema = {
 
             <div class="levels-grid">
               {nearbyLevels.map((lvl) => (
-                <a href={`/level/${lvl}`} class="level-link" title={`Cookingdom Level ${lvl}`}>
+                <a href={`/cookingdom/level/${lvl}`} class="level-link" title={`Cookingdom Level ${lvl}`}>
                   {lvl}
                 </a>
               ))}
@@ -333,7 +333,7 @@ const fullSchema = {
 
             <div class="trending-list">
               {hotLevels.map((lvl) => (
-                <a href={`/level/${lvl}`} class="trending-item">
+                <a href={`/cookingdom/level/${lvl}`} class="trending-item">
                   <div class="trending-number">{lvl}</div>
                   <div class="trending-content">
                     <span class="trending-title">Level {lvl} Guide</span>

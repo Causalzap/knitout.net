@@ -3,8 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import levelData from '../../data/cookingdom-videos1.json';
 
 // 1. 数据处理
-const allLevelIds = Object.keys(levelData)
-  .map(id => parseInt(id))
+const allLevelIds = levelData.map(level => level.id)
   .sort((a, b) => a - b);
 
 const chunkSize = 100;

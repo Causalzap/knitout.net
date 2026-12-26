@@ -5,36 +5,21 @@ import levelData from '../../data/test.json';
 export const prerender = true;
 // --- 1. 数据处理 ---
 export async function getStaticPaths() {
-  console.log('--- getStaticPaths Started ---');
-  console.log('Raw levelData:', levelData); // 检查 JSON 是否真的被加载了
-
-  const entries = Object.entries(levelData);
-  console.log('Total entries found:', entries.length);
-
-  return entries.map(([id, vId]) => {
-    // 强制打印每一条映射，确认 vId 是否存在
-    console.log(`Mapping Level ${id} to Video ${vId}`); 
-    
-    return {
-      params: { id: id.toString() },
-      props: { 
-        videoId: vId, 
-        totalLevels: entries.length 
-      },
-    };
-  });
+  // IDs have gaps. Build navigation from the files that actually exist.
+  const ids = Object.keys(levelData).sort((a, b) => Number(a) - Number(b));
+  return ids.map((id, index) => ({
+    params: { id },
+    props: {
+      videoId: levelData[id as keyof typeof levelData],
+      previous: ids[index - 1],
+      next: ids[index + 1],
+      nearbyLevels: ids.slice(index + 1, index + 13),
+    },
+  }));
 }
 
-// 获取参数和属性
 const { id } = Astro.params;
-const { videoId, totalLevels } = Astro.props;
-
-
-// 检查数据是否正确拿到的防御性逻辑
-if (!videoId || videoId === "undefined") {
-    console.error(`Error: Video ID for Level ${id} is missing!`);
-}
-
+const { videoId, previous, next, nearbyLevels } = Astro.props;
 const currentLevel = parseInt(id, 10);
 
 // --- 2. 动态内容生成 (Spin Tax) ---
@@ -84,10 +69,6 @@ const step3Base = isHardLevel ? step3HardVariations : step3NormalVariations;
 const step3Text = step3Base[(currentLevel + 7) % step3Base.length];
 
 // --- 3. Sidebar 数据 ---
-const nearbyLevels: number[] = [];
-for (let i = 1; i <= 12; i++) {
-    if (currentLevel + i <= totalLevels) nearbyLevels.push(currentLevel + i);
-}
 const hotLevels = [10, 25, 50, 99, 100];
 
 // --- 4. SEO Metadata ---
@@ -212,8 +193,8 @@ const fullSchema = {
 
             <!-- 导航按钮 -->
             <div class="navigation-controls">
-              {currentLevel > 1 ? (
-                <a href={`/level/${currentLevel - 1}`} class="nav-button prev-button">
+              {previous ? (
+                <a href={`/level/${previous}`} class="nav-button prev-button">
                   <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M15 18l-6-6 6-6"/>
                   </svg>
@@ -238,8 +219,8 @@ const fullSchema = {
                 <span>All Levels</span>
               </a>
 
-              {currentLevel < totalLevels ? (
-                <a href={`/level/${currentLevel + 1}`} class="nav-button next-button">
+              {next ? (
+                <a href={`/level/${next}`} class="nav-button next-button">
                   <span>Next Level</span>
                   <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M9 18l6-6-6-6"/>

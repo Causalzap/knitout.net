@@ -68,7 +68,7 @@ const trendingGuides = [
                     <h2 class="guides-title">Trending Guides</h2>
                     <div class="guides-grid">
                         {trendingGuides.map((guide) => (
-                            <a href={`/cookingdom/${guide.id}`} class="guide-card">
+                            <a href={`/cookingdom/level/${guide.id}`} class="guide-card">
                                 <div class={`guide-number ${guide.color}`}>{guide.id}</div>
                                 <div class="guide-content">
                                     <h3 class="guide-title">{guide.title}</h3>
@@ -111,7 +111,7 @@ const trendingGuides = [
                 const level = input.value;
                 if (level && parseInt(level) > 0) {
                     // 跳转到新路由
-                    window.location.href = `/cookingdom/${level}`;
+                    window.location.href = `/cookingdom/level/${level}`;
                 } else {
                     // 错误提示
                     input.classList.add('error');

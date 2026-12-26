@@ -1,14 +1,9 @@
-# public/_redirects
-
-# ========================================================
-# 1. 关卡详情页 -> 全部交给 functions/_middleware.js 处理
-#    (在这里必须删除所有 level-detail 相关规则，否则中间件不生效)
-# ========================================================
-
-# ========================================================
-# 2. 其他静态页面重定向 (这些简单的可以留在这里)
-# ========================================================
-
+# Query-based level-detail links are handled only by _worker.js.
+# Sitemap aliases are generated at build time.
+/level              /levels              302
+/level/             /levels              302
+/cookingdom/level   /cookingdom/levels   302
+/cookingdom/level/  /cookingdom/levels   302
 /levels.html                    /levels               301
 /hot-games.html                 /hot-games            301
 /cookingdom.html                /cookingdom           301
